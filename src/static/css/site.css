@@ -127,6 +127,64 @@ time {
   color: var(--muted);
 }
 
+/* Side buttons (GitHub, Codeberg) */
+.side-links {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.side-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--fg);
+  color: #fff;
+  transition: background 0.15s, width 0.15s;
+}
+
+.side-links a + a {
+  border-top: 1px solid #444;
+}
+
+.side-links a:hover,
+.side-links a:focus-visible {
+  background: var(--accent);
+  width: 56px;
+}
+
+.side-links svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+/* On narrow screens, move the buttons to a row in the bottom-left corner */
+@media (max-width: 700px) {
+  .side-links {
+    top: auto;
+    bottom: 0;
+    transform: none;
+    flex-direction: row;
+  }
+
+  .side-links a + a {
+    border-top: none;
+    border-left: 1px solid #444;
+  }
+
+  .side-links a:hover,
+  .side-links a:focus-visible {
+    width: 48px;
+  }
+}
+
 /* Post detail */
 .post {
   max-width: 720px;
