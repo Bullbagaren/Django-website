@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} | My Website{% endblock %}
+
+{% block content %}
+<article class="post">
+  <time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"j F Y" }}</time>
+  <h1>{{ post.title }}</h1>
+  <div class="post-body">{{ post.body|linebreaks }}</div>
+  <a class="read-more" href="{% url 'blog:home' %}">&larr; Back</a>
+</article>
+{% endblock %}

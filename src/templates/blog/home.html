@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section id="latest-posts">
+  <h2 class="section-title">Latest posts</h2>
+
+  {% if posts %}
+    <div class="post-grid">
+      {% for post in posts %}
+        <article class="post-card">
+          <time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"j F Y" }}</time>
+          <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+          <p>{{ post.summary|default:post.body|truncatewords:30 }}</p>
+          <a class="read-more" href="{{ post.get_absolute_url }}">Read more &rarr;</a>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">No posts yet.</p>
+  {% endif %}
+</section>
+{% endblock %}
